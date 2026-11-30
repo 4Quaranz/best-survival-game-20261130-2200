@@ -1,0 +1,62 @@
+/* Emberwild — HUD + overlays. The world itself is drawn on the canvas. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #10160e; font-family: "Trebuchet MS", Verdana, sans-serif; }
+#wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#game { width: min(100vw, 160vh); height: min(100vh, 62.5vw); display: block; background: #557f3f; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+#hud-top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 12px 14px; pointer-events: none; }
+#stats { width: 300px; }
+.bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.bar-label { width: 74px; color: #fff; font-size: 13px; font-weight: bold; text-shadow: 0 1px 2px #000; }
+.bar { flex: 1; height: 14px; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.35); border-radius: 7px; overflow: hidden; }
+.fill { height: 100%; transition: width 0.2s; }
+.fill.hp { background: #e5484d; }
+.fill.hunger { background: #f5a623; }
+.fill.stam { background: #4da3ff; }
+.bar-num { width: 64px; color: #fff; font-size: 12px; text-shadow: 0 1px 2px #000; }
+
+#clock-box { text-align: center; color: #fff; text-shadow: 0 1px 3px #000; background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.25); border-radius: 10px; padding: 6px 18px; }
+#day-label { font-size: 15px; font-weight: bold; }
+#clock-label { font-size: 22px; font-weight: bold; letter-spacing: 1px; }
+#phase-label { font-size: 13px; }
+#phase-label.night { color: #b9c8ff; }
+#phase-label.dusk { color: #ffb37a; }
+#phase-label.dawn { color: #ffe9a8; }
+#wolves-label { font-size: 13px; color: #ff8a8a; font-weight: bold; min-height: 16px; }
+#mute-btn { pointer-events: auto; background: rgba(0,0,0,0.5); color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 13px; }
+
+#objective { position: absolute; top: 92px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 13px; text-shadow: 0 1px 2px #000; background: rgba(0,0,0,0.35); padding: 4px 12px; border-radius: 8px; white-space: nowrap; }
+#toast { position: absolute; top: 128px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 14px; font-weight: bold; text-shadow: 0 1px 2px #000; background: rgba(0,0,0,0.55); border-radius: 8px; padding: 6px 14px; opacity: 0; transition: opacity 0.25s; pointer-events: none; max-width: 80%; text-align: center; }
+#toast.show { opacity: 1; }
+#toast.good { border: 1px solid #7CFC9A; }
+#toast.warn { border: 1px solid #ffb37a; }
+#toast.bad { border: 1px solid #ff8a8a; }
+
+#build-bar { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; opacity: 0.55; }
+#build-bar.active { opacity: 1; }
+.build-slot { background: rgba(0,0,0,0.55); color: #fff; border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 7px 10px; font-size: 13px; display: flex; gap: 6px; align-items: center; }
+.build-slot.selected { border-color: #ffd34d; box-shadow: 0 0 0 2px rgba(255,211,77,0.5); }
+.build-slot.cant { opacity: 0.55; }
+.build-slot .bkey { background: #ffd34d; color: #222; border-radius: 4px; padding: 0 5px; font-weight: bold; font-size: 12px; }
+.build-slot .cost { color: #ffd34d; font-size: 11px; margin-left: auto; }
+.build-hint { color: #fff; font-size: 11px; text-shadow: 0 1px 2px #000; background: rgba(0,0,0,0.35); padding: 4px 8px; border-radius: 6px; max-width: 150px; }
+
+#hotbar { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+.slot { width: 86px; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; color: #fff; text-align: center; padding: 6px 2px 5px; }
+.slot .ico { display: block; font-size: 20px; }
+.slot .name { display: block; font-size: 11px; opacity: 0.85; }
+.slot .count { display: block; font-size: 18px; font-weight: bold; }
+
+.overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(8, 14, 8, 0.72); z-index: 10; }
+.overlay.hidden { display: none; }
+.panel { width: 560px; max-width: 90vw; background: #1d2b18; color: #f2f2e8; border: 2px solid #6a9a4e; border-radius: 14px; padding: 26px 30px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+.panel h1 { margin: 0 0 4px; font-size: 34px; color: #ffd34d; }
+.panel .sub { margin: 0 0 12px; font-style: italic; color: #cfe3b8; }
+.panel p { font-size: 14px; line-height: 1.5; }
+.panel .controls { font-size: 13px; line-height: 1.7; padding-left: 18px; }
+.panel button { background: #e8862e; color: #fff; border: none; border-radius: 10px; padding: 12px 22px; font-size: 16px; font-weight: bold; cursor: pointer; }
+.panel button:hover { background: #f0963f; }
+.panel .fine { font-size: 11px; opacity: 0.7; margin-top: 14px; }
+
+#selftest { position: absolute; left: 0; bottom: 0; z-index: 20; margin: 0; padding: 6px; background: rgba(0,0,0,0.8); color: #7CFC9A; font-size: 11px; max-width: 50vw; white-space: pre-wrap; display: none; }
+#selftest:not(:empty) { display: block; }
