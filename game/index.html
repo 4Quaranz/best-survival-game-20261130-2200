@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwild — Survive the Hollow Vale</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="800" aria-label="Emberwild: a top-down survival game. Gather by day, keep the campfire lit, survive five nights."></canvas>
+
+  <div id="hud-top">
+    <div id="stats">
+      <div class="bar-row"><span class="bar-label">❤️ Health</span><div class="bar"><div id="hp-fill" class="fill hp"></div></div><span id="hp-text" class="bar-num">100 / 100</span></div>
+      <div class="bar-row"><span class="bar-label">🍖 Hunger</span><div class="bar"><div id="hunger-fill" class="fill hunger"></div></div><span id="hunger-text" class="bar-num">100 / 100</span></div>
+      <div class="bar-row"><span class="bar-label">⚡ Energy</span><div class="bar"><div id="stam-fill" class="fill stam"></div></div></div>
+    </div>
+    <div id="clock-box">
+      <div id="day-label">Day 1 / 5</div>
+      <div id="clock-label">05:17</div>
+      <div id="phase-label" class="phase day">☀️ Day</div>
+      <div id="wolves-label"></div>
+    </div>
+    <button id="mute-btn" type="button">🔊 Sound</button>
+  </div>
+
+  <div id="objective">Survive until dawn of day 6 — gather by day, keep the fire lit by night.</div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <div id="build-bar">
+    <div class="build-slot" data-kind="campfire"><span class="bkey">1</span>🔥 Campfire<span class="cost"></span></div>
+    <div class="build-slot" data-kind="wall"><span class="bkey">2</span>🪵 Wall<span class="cost"></span></div>
+    <div class="build-slot" data-kind="tent"><span class="bkey">3</span>⛺ Tent<span class="cost"></span></div>
+    <div class="build-slot" data-kind="torch"><span class="bkey">4</span>🕯️ Torch<span class="cost"></span></div>
+    <div class="build-hint">B toggles build · E cook / sleep · Q eat · Shift sprint</div>
+  </div>
+
+  <div id="hotbar">
+    <div class="slot" id="slot-wood"><span class="ico">🪵</span><span class="name">Wood</span><span class="count" id="inv-wood">0</span></div>
+    <div class="slot" id="slot-stone"><span class="ico">🪨</span><span class="name">Stone</span><span class="count" id="inv-stone">0</span></div>
+    <div class="slot" id="slot-fiber"><span class="ico">🌾</span><span class="name">Fiber</span><span class="count" id="inv-fiber">0</span></div>
+    <div class="slot" id="slot-berry"><span class="ico">🫐</span><span class="name">Berry</span><span class="count" id="inv-berry">0</span></div>
+    <div class="slot" id="slot-meat"><span class="ico">🍖</span><span class="name">Meat</span><span class="count" id="inv-meat">0</span></div>
+    <div class="slot" id="slot-roast"><span class="ico">🍗</span><span class="name">Roast</span><span class="count" id="inv-roast">0</span></div>
+  </div>
+
+  <div id="start-overlay" class="overlay">
+    <div class="panel">
+      <h1>🔥 Emberwild</h1>
+      <p class="sub">Survive the Hollow Vale — five nights, one campfire.</p>
+      <p>You are Rin, a forager stranded in a wooded vale. By day, gather wood, stone,
+      fiber and berries, hunt rabbits, and build your camp. By night, grey wolves
+      come out of the trees — keep the fire lit, stay near its light, and fight back
+      with your hatchet. Eat before hunger eats you. Reach the dawn of day 6 to win.</p>
+      <ul class="controls">
+        <li><b>WASD / arrows</b> — move · <b>Shift</b> — sprint</li>
+        <li><b>Hold mouse</b> on a tree, rock, bush or grass — gather it</li>
+        <li><b>Click</b> — swing your hatchet (wolves, rabbits)</li>
+        <li><b>B</b> then <b>1–4</b> — build campfire, wall, tent, torch</li>
+        <li><b>E</b> — cook meat at a fire · sleep in a tent at night · <b>Q</b> — eat</li>
+      </ul>
+      <button id="start-btn" type="button">Enter the Vale</button>
+      <p class="fine">Original game · plays offline · keyboard + mouse · sound on, M to mute</p>
+    </div>
+  </div>
+
+  <div id="end-overlay" class="overlay hidden">
+    <div class="panel">
+      <h1 id="end-title">The Vale claims another…</h1>
+      <p id="end-body"></p>
+      <button type="button" onclick="location.reload()">↻ Try again (R)</button>
+    </div>
+  </div>
+
+  <pre id="selftest"></pre>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
